@@ -616,9 +616,5 @@ proto/demo.proto
 
 ================================================================================
 
-Your demo worked perfectly! The architecture is proven and ready to adapt
-for your use case. 🚀
-
-Questions? Check the README.md for more details on the implementation.
 ```
 
