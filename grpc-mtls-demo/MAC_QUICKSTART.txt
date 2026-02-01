@@ -1,0 +1,111 @@
+========================================
+gRPC mTLS DEMO - MAC QUICK START
+========================================
+
+ISSUE YOU ENCOUNTERED:
+"protoc-gen-go: program not found or is not executable"
+
+This is a PATH issue on Mac. The demo is fixed now!
+
+========================================
+SOLUTION 1: Use the Mac Setup Script
+========================================
+
+Extract and run:
+
+  tar -xzf grpc-mtls-demo.tar.gz
+  cd grpc-mtls-demo
+  ./setup_mac.sh
+  ./run_demo.sh
+
+The setup_mac.sh script will:
+- Add Go binaries to your PATH
+- Install protoc if needed
+- Install all required tools
+- Verify everything works
+
+========================================
+SOLUTION 2: Quick PATH Fix
+========================================
+
+Just run these two commands:
+
+  export PATH="$(go env GOPATH)/bin:$PATH"
+  ./run_demo.sh
+
+This adds Go's bin directory to your PATH for the current session.
+
+========================================
+PERMANENT FIX
+========================================
+
+To fix permanently, add to your shell profile:
+
+For Zsh (default on modern Macs):
+  echo 'export PATH="$GOPATH/bin:$PATH"' >> ~/.zshrc
+  source ~/.zshrc
+
+For Bash:
+  echo 'export PATH="$GOPATH/bin:$PATH"' >> ~/.bash_profile
+  source ~/.bash_profile
+
+Then you can run ./run_demo.sh anytime.
+
+========================================
+WHAT'S INCLUDED IN THE FIX
+========================================
+
+The updated run_demo.sh now:
+✓ Automatically detects macOS
+✓ Adds Go bin to PATH
+✓ Installs protoc via Homebrew if needed
+✓ Shows helpful debug output
+✓ Works on both Intel and Apple Silicon Macs
+
+Additional files for Mac users:
+- setup_mac.sh - Interactive Mac setup script
+- MAC_TROUBLESHOOTING.md - Detailed troubleshooting guide
+
+========================================
+REQUIREMENTS
+========================================
+
+- Go 1.21+ (check: go version)
+- Homebrew (for protoc installation)
+- macOS 10.15+ (should work on all recent versions)
+
+========================================
+IF YOU STILL HAVE ISSUES
+========================================
+
+See MAC_TROUBLESHOOTING.md for:
+- Step-by-step manual execution
+- Environment verification commands
+- M1/M2 specific issues
+- Port conflicts
+- Certificate issues
+
+Or just run:
+  ./setup_mac.sh
+
+It diagnoses and fixes most issues automatically.
+
+========================================
+WHAT THE DEMO DOES
+========================================
+
+Shows Application-Level Forwarding:
+1. Client → Proxy with mTLS (client cert)
+2. Proxy extracts certificate info
+3. Proxy → Server with TLS + gRPC metadata
+4. Server authenticates from metadata
+
+You'll see:
+- Certificate extraction logs
+- Metadata creation
+- Authentication details
+- Both unary and streaming RPC calls
+
+========================================
+
+Happy demoing! 🚀

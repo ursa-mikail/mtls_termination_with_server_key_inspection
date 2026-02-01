@@ -1,0 +1,42 @@
+# Binaries
+client/client
+proxy/proxy
+server/server
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Generated files
+proto/*.pb.go
+proto/*_grpc.pb.go
+
+# Certificates and keys
+certs/*.crt
+certs/*.key
+certs/*.srl
+
+# Logs
+logs/
+*.log
+
+# Go workspace file
+go.work
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

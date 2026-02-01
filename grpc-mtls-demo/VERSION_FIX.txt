@@ -1,0 +1,98 @@
+================================================================================
+                    QUICK FIX FOR VERSION ERROR
+================================================================================
+
+If you got this error:
+    "undefined: grpc.SupportPackageIsVersion9"
+    "undefined: grpc.BidiStreamingClient"
+
+This is a version compatibility issue. Here's the fix:
+
+================================================================================
+INSTANT FIX - Run This One Command
+================================================================================
+
+    ./fix_versions.sh
+
+This will:
+  ✓ Clean up old generated files
+  ✓ Install compatible protoc plugin versions
+  ✓ Update dependencies
+  ✓ Regenerate protobuf code
+  ✓ Verify everything works
+
+Then run the demo:
+    ./run_demo_mac.sh
+
+================================================================================
+MANUAL FIX (if you prefer to understand what's happening)
+================================================================================
+
+The issue is a mismatch between gRPC versions. Fix it by:
+
+1. Set PATH:
+   export PATH="$(go env GOPATH)/bin:$PATH"
+
+2. Remove old generated files:
+   rm -f proto/*.pb.go
+
+3. Install compatible plugin versions:
+   go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.35.2
+   go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.5.1
+
+4. Update dependencies:
+   go mod tidy
+
+5. Regenerate protobuf code:
+   protoc --go_out=. --go_opt=paths=source_relative \
+          --go-grpc_out=. --go-grpc_opt=paths=source_relative \
+          proto/demo.proto
+
+6. Build:
+   cd server && go build && cd ..
+   cd proxy && go build && cd ..
+   cd client && go build && cd ..
+
+7. Run (in separate terminals):
+   Terminal 1: cd server && ./server
+   Terminal 2: cd proxy && ./proxy
+   Terminal 3: cd client && ./client
+
+================================================================================
+WHAT WAS THE PROBLEM?
+================================================================================
+
+You had:
+  - gRPC library v1.60.1 (old)
+  - Latest protoc-gen-go-grpc (new, using v9 API)
+
+These are incompatible. The fix:
+  - Updated to gRPC v1.68.1 (latest stable)
+  - Use protoc-gen-go-grpc v1.5.1 (compatible)
+  - Use protoc-gen-go v1.35.2 (compatible)
+
+Now everything matches and works together!
+
+================================================================================
+UPDATED FILES
+================================================================================
+
+The package now includes:
+  ✓ go.mod - Updated to gRPC v1.68.1
+  ✓ run_demo_mac.sh - Uses compatible plugin versions
+  ✓ fix_versions.sh - One-command fix script
+  ✓ All scripts updated to use v1.35.2 and v1.5.1
+
+================================================================================
+RECOMMENDED WORKFLOW
+================================================================================
+
+1. Run the fix:
+   ./fix_versions.sh
+
+2. Run the demo:
+   ./run_demo_mac.sh
+
+That's it! The demo should now work perfectly.
+
+================================================================================

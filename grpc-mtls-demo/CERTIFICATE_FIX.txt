@@ -1,0 +1,78 @@
+================================================================================
+                    CERTIFICATE FIX - IMPORTANT
+================================================================================
+
+If you got this error:
+    "tls: failed to verify certificate: x509: certificate relies on 
+     legacy Common Name field, use SANs instead"
+
+This means you need to regenerate certificates with Subject Alternative Names.
+
+================================================================================
+QUICK FIX
+================================================================================
+
+1. Delete old certificates:
+   rm -rf certs/
+
+2. Regenerate with the updated script:
+   ./generate_certs.sh
+
+3. Rebuild everything:
+   cd server && go build && cd ..
+   cd proxy && go build && cd ..
+   cd client && go build && cd ..
+
+4. Run the demo:
+   ./run_demo_mac.sh
+
+OR just run the full demo script again (it regenerates certs automatically):
+   ./run_demo_mac.sh
+
+================================================================================
+WHAT WAS FIXED
+================================================================================
+
+Updated certificates to include Subject Alternative Names (SANs):
+
+Server Certificate:
+  - SAN: DNS:localhost, DNS:*.localhost, IP:127.0.0.1
+
+Proxy Certificate:
+  - SAN: DNS:proxy.local, DNS:localhost, IP:127.0.0.1
+
+Client Certificate:
+  - SAN: DNS:client.demo, email:client@example.com
+
+Also fixed TLS configuration:
+  ✓ Client now properly verifies server certificate against CA
+  ✓ Proxy properly verifies client certificate against CA
+  ✓ Proxy properly verifies backend server certificate
+  ✓ Removed InsecureSkipVerify (was only for demo)
+  ✓ All connections use proper CA-based verification
+
+================================================================================
+WHY THIS HAPPENED
+================================================================================
+
+Modern TLS (Go 1.15+) requires certificates to use Subject Alternative Names
+(SANs) instead of relying on the Common Name (CN) field. The old certificate
+generation script didn't include SANs, so verification failed.
+
+The updated generate_certs.sh now creates proper certificates with SANs.
+
+================================================================================
+VERIFY CERTIFICATES
+================================================================================
+
+After regenerating, verify your certificates have SANs:
+
+    openssl x509 -in certs/server.crt -noout -ext subjectAltName
+
+Should show:
+    X509v3 Subject Alternative Name:
+        DNS:localhost, DNS:*.localhost, IP Address:127.0.0.1
+
+================================================================================
+
+The demo should now work with proper certificate verification! 🎉

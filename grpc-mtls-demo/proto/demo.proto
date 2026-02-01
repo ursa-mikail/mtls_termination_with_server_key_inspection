@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package demo;
+
+option go_package = "github.com/example/grpc-mtls-demo/proto";
+
+// Demo service that returns client certificate information
+service DemoService {
+  rpc GetClientInfo(ClientInfoRequest) returns (ClientInfoResponse);
+  rpc StreamMessages(stream MessageRequest) returns (stream MessageResponse);
+}
+
+message ClientInfoRequest {
+  string message = 1;
+}
+
+message ClientInfoResponse {
+  string client_subject = 1;
+  string client_serial = 2;
+  string client_pubkey_hash = 3;
+  string server_message = 4;
+  string authenticated_as = 5;
+}
+
+message MessageRequest {
+  string content = 1;
+}
+
+message MessageResponse {
+  string content = 1;
+  string timestamp = 2;
+}
